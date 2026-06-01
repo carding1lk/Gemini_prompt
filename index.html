@@ -3,11 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>AI ALL PROMPT</title>
 
 <style>
-
 *{
     margin:0;
     padding:0;
@@ -22,6 +20,38 @@ body{
     padding:20px;
 }
 
+/* TOP BUTTON */
+.name-button{
+    display:block;
+    width:280px;
+    margin:0 auto 30px auto;
+    padding:15px;
+    text-align:center;
+    font-weight:bold;
+    font-size:1.2rem;
+    color:white;
+    border:2px solid #00ffcc;
+    border-radius:50px;
+    background:transparent;
+    cursor:pointer;
+    animation:borderGlow 2s infinite alternate;
+}
+
+@keyframes borderGlow{
+    0%{
+        border-color:#00ffcc;
+        box-shadow:0 0 10px #00ffcc;
+        transform:scale(1);
+    }
+
+    100%{
+        border-color:#ff0055;
+        box-shadow:0 0 20px #ff0055;
+        transform:scale(1.05);
+    }
+}
+
+/* FEED */
 .feed-container{
     width:90%;
     max-width:400px;
@@ -75,9 +105,12 @@ body{
 
     100%{
         background:#6366f1;
+        box-shadow:0 0 10px #6366f1;
     }
+
 }
 
+/* BUTTONS */
 .gen-btn{
     width:100%;
     padding:12px;
@@ -105,8 +138,42 @@ body{
         background:#00ffcc;
         box-shadow:0 0 10px #00ffcc;
     }
+
 }
 
+.view-wrapper{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:10px;
+}
+
+.view-btn{
+    padding:5px 15px;
+    border-radius:20px;
+    font-size:0.75rem;
+    font-weight:bold;
+    color:white;
+    border:none;
+    animation:viewColorCycle 3s infinite alternate;
+}
+
+@keyframes viewColorCycle{
+
+    0%{
+        background:#6366f1;
+    }
+
+    50%{
+        background:#ff0055;
+    }
+
+    100%{
+        background:#00ffcc;
+    }
+
+}
+
+/* PROMPT */
 .prompt-container{
     display:none;
     margin-top:15px;
@@ -127,21 +194,11 @@ body{
 
 @keyframes textColorCycle{
 
-    0%{
-        color:#00ffcc;
-    }
+    0%{color:#00ffcc;}
+    33%{color:#ff0055;}
+    66%{color:#6366f1;}
+    100%{color:#00ffcc;}
 
-    33%{
-        color:#ff0055;
-    }
-
-    66%{
-        color:#6366f1;
-    }
-
-    100%{
-        color:#00ffcc;
-    }
 }
 
 .copy-btn{
@@ -163,9 +220,7 @@ body{
     cursor:pointer;
 }
 
-
-/* INSTAGRAM */
-
+/* FLOATING INSTAGRAM */
 #floating-insta{
     position:fixed;
     bottom:30px;
@@ -173,11 +228,12 @@ body{
     width:55px;
     height:55px;
     z-index:9999;
-    cursor:grab;
+    cursor:pointer;
     background:url('https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg') no-repeat center;
     background-size:contain;
 }
 
+/* DIALOG */
 #insta-dialog{
     display:none;
     position:fixed;
@@ -211,69 +267,42 @@ body{
     border-radius:10px;
     font-weight:bold;
 }
-
-
-/* ADS */
-
-.ad-box{
-    margin:20px 0;
-    padding:15px;
-    text-align:center;
-    border-radius:20px;
-    background:rgba(255,255,255,0.08);
-}
-
 </style>
 </head>
 
 <body>
 
+<!-- INSTAGRAM POPUP -->
+<div id="insta-dialog">
 
-<!-- INSTAGRAM -->
+    <div class="dialog-box">
 
+        <h3 style="color:#00ffcc;margin-bottom:10px;">
+            Follow My Instagram
+        </h3>
+
+        <a href="https://www.instagram.com/debu_editzs/"
+           target="_blank"
+           class="follow-btn">
+
+            FOLLOW @DEBU_EDITZS
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- TOP BUTTON -->
+<button class="name-button">
+    𝐃𝐄𝐁𝐔 𝐄𝐃𝐈𝐓𝐈𝐍𝐆
+</button>
+
+<!-- FLOATING ICON -->
 <div id="floating-insta"></div>
 
-<div id="insta-dialog" onclick="this.style.display='none'">
-
-<div class="dialog-box" onclick="event.stopPropagation()">
-
-<h3 style="color:#00ffcc;margin-bottom:10px;">
-Follow My Instagram
-</h3>
-
-<img
-src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg"
-style="width:50px;margin-bottom:10px;">
-
-<p style="font-size:0.9rem;">
-Follow for updates!
-</p>
-
-<a
-href="https://www.instagram.com/debu_editzs?igsh=MTZ0d2pyZWRoZ3ZjNQ=="
-target="_blank"
-class="follow-btn">
-
-FOLLOW @DEBU_EDITZS
-
-</a>
-
-</div>
-</div>
-
-
-
-<!-- TOP ADS -->
-
-<div class="ad-box" id="topAd"></div>
-
-
-
-<!-- FEED -->
-
+<!-- POSTS -->
 <div class="feed-container" id="feed"></div>
-
-
 
 <script type="module">
 
@@ -283,194 +312,153 @@ from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
 import {
     getDatabase,
     ref,
-    onValue
+    onValue,
+    update,
+    increment
 }
 from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
 
-
 /* FIREBASE */
-
-const app = initializeApp({
+const firebaseConfig = {
 
     apiKey:"AIzaSyAE1twUxJfDrzw1pV0MXuR2HojtJU0CmrI",
 
-    databaseURL:"https://gemini-7bb24-default-rtdb.firebaseio.com",
+    databaseURL:
+    "https://gemini-7bb24-default-rtdb.firebaseio.com",
 
     projectId:"gemini-7bb24"
 
-});
+};
+
+const app = initializeApp(firebaseConfig);
 
 const db = getDatabase(app);
 
+/* INSTAGRAM */
+const logo =
+document.getElementById('floating-insta');
 
-/* LOAD TOP ADS */
+const dialog =
+document.getElementById('insta-dialog');
 
-const topAd = document.getElementById('topAd');
+/* OPEN POPUP */
+logo.addEventListener("click", () => {
 
-const topScript = document.createElement('script');
+    dialog.style.display = "flex";
 
-topScript.src =
-"https://pl29551810.effectivecpmnetwork.com/81/95/55/8195559b92d26376d13aee9272fc661a.js";
+});
 
-topScript.async = true;
+/* CLOSE POPUP */
+dialog.addEventListener("click", () => {
 
-topAd.appendChild(topScript);
+    dialog.style.display = "none";
 
+});
 
-/* INSTAGRAM DRAG */
+/* POSTS */
+onValue(ref(db, 'posts/'), (snapshot) => {
 
-const logo = document.getElementById('floating-insta');
-
-let isDragging = false;
-
-logo.onmousedown = () => {
-
-    isDragging = true;
-};
-
-document.onmousemove = (e) => {
-
-    if(isDragging){
-
-        logo.style.left = (e.clientX - 25) + 'px';
-
-        logo.style.top = (e.clientY - 25) + 'px';
-
-        logo.style.right = 'auto';
-
-        logo.style.bottom = 'auto';
-    }
-};
-
-document.onmouseup = () => {
-
-    isDragging = false;
-};
-
-logo.onclick = () => {
-
-    document.getElementById('insta-dialog').style.display = 'flex';
-};
-
-
-
-/* LOAD POSTS */
-
-onValue(ref(db,'posts/'), (snapshot) => {
-
-    const feed = document.getElementById('feed');
+    const feed =
+    document.getElementById('feed');
 
     feed.innerHTML = '';
 
     const data = snapshot.val();
 
-    let count = 0;
+    if(!data) return;
 
-    for(let key in data){
+    const keys =
+    Object.keys(data).reverse();
 
-        let p = data[key];
+    keys.forEach((key) => {
 
-        /* POST CARD */
+        const p = data[key];
 
-        const card = document.createElement('div');
+        const card =
+        document.createElement('div');
 
         card.className = 'post-card';
 
         card.innerHTML = `
 
-        <div class="ai-badge">
+            <div class="ai-badge">
+                ${p.aiName || "AI PROMPT"}
+            </div>
 
-            ${p.aiName || "AI PROMPT"}
+            <img src="${p.img}"
+                 class="post-image">
 
-        </div>
+            <button class="gen-btn"
+                    id="btn-${key}">
 
-        <img src="${p.img}" class="post-image">
-
-        <button
-        class="gen-btn"
-        id="btn-${key}">
-
-        ⚡ GENERATE PROMPT
-
-        </button>
-
-        <div
-        class="prompt-container"
-        id="pc-${key}">
-
-            <div
-            class="prompt-box"
-            id="pb-${key}"></div>
-
-            <button
-            class="copy-btn"
-            id="copy-${key}"
-            disabled>
-
-            ⏳ PLEASE WAIT...
+                ⚡ GENERATE PROMPT
 
             </button>
 
-        </div>
+            <div class="view-wrapper">
+
+                <button class="view-btn">
+
+                    👁️ ${p.views || 0} VIEWS
+
+                </button>
+
+            </div>
+
+            <div class="prompt-container"
+                 id="pc-${key}">
+
+                <div class="prompt-box"
+                     id="pb-${key}">
+                </div>
+
+                <button class="copy-btn"
+                        id="copy-${key}"
+                        disabled>
+
+                    ⏳ PLEASE WAIT...
+
+                </button>
+
+            </div>
+
         `;
 
         feed.appendChild(card);
-
-
-        /* BUTTON EVENT */
 
         document
         .getElementById(`btn-${key}`)
         .addEventListener('click', () => {
 
-            startGen(key,p.pro);
+            update(
+                ref(db, 'posts/' + key),
+                {
+                    views: increment(1)
+                }
+            );
+
+            startGen(key, p.pro);
+
         });
 
+    });
 
-        count++;
-
-
-        /* EVERY 2 POSTS ADS */
-
-        if(count % 2 === 0){
-
-            const adDiv =
-                document.createElement('div');
-
-            adDiv.className = 'ad-box';
-
-            const adScript =
-                document.createElement('script');
-
-            adScript.src =
-            "https://pl29551810.effectivecpmnetwork.com/81/95/55/8195559b92d26376d13aee9272fc661a.js";
-
-            adScript.async = true;
-
-            adDiv.appendChild(adScript);
-
-            feed.appendChild(adDiv);
-        }
-    }
 });
 
-
-
-/* TYPE EFFECT */
-
-window.startGen = (id,text) => {
+/* GENERATE PROMPT */
+window.startGen = (id, text) => {
 
     const container =
-        document.getElementById('pc-' + id);
+    document.getElementById('pc-' + id);
 
     const btn =
-        document.getElementById('btn-' + id);
+    document.getElementById('btn-' + id);
 
     const box =
-        document.getElementById('pb-' + id);
+    document.getElementById('pb-' + id);
 
     const copyBtn =
-        document.getElementById('copy-' + id);
+    document.getElementById('copy-' + id);
 
     container.style.display = 'block';
 
@@ -488,9 +476,9 @@ window.startGen = (id,text) => {
 
             i++;
 
-            setTimeout(type,10);
+            setTimeout(type, 10);
 
-        }else{
+        } else {
 
             copyBtn.innerText =
             "📋 COPY PROMPT";
@@ -499,56 +487,96 @@ window.startGen = (id,text) => {
 
             copyBtn.disabled = false;
 
-            copyBtn.onclick = () => {
+            /* SAFE COPY */
+            copyBtn.onclick = async () => {
 
-                copyText(text,copyBtn);
+                try {
+
+                    if (
+                        navigator.clipboard &&
+                        window.isSecureContext
+                    ) {
+
+                        await navigator
+                        .clipboard
+                        .writeText(text);
+
+                    } else {
+
+                        const textArea =
+                        document.createElement("textarea");
+
+                        textArea.value = text;
+
+                        textArea.style.position = "fixed";
+
+                        textArea.style.left = "-999999px";
+
+                        textArea.style.top = "-999999px";
+
+                        document.body.appendChild(textArea);
+
+                        textArea.focus();
+
+                        textArea.select();
+
+                        document.execCommand('copy');
+
+                        textArea.remove();
+
+                    }
+
+                    copyBtn.innerText =
+                    "✅ COPIED!";
+
+                } catch(err) {
+
+                    copyBtn.innerText =
+                    "❌ COPY FAILED";
+
+                }
+
+                setTimeout(() => {
+
+                    copyBtn.innerText =
+                    "📋 COPY PROMPT";
+
+                }, 2000);
+
             };
+
         }
+
     }
 
     type();
+
 };
-
-
-
-/* COPY FUNCTION */
-
-async function copyText(text,btn){
-
-    try{
-
-        await navigator.clipboard.writeText(text);
-
-    }catch(err){
-
-        const textarea =
-            document.createElement("textarea");
-
-        textarea.value = text;
-
-        document.body.appendChild(textarea);
-
-        textarea.select();
-
-        document.execCommand("copy");
-
-        document.body.removeChild(textarea);
-    }
-
-    btn.innerText = "✅ COPIED!";
-
-    setTimeout(() => {
-
-        btn.innerText =
-        "📋 COPY PROMPT";
-
-    },2000);
-}
 
 </script>
 
 </body>
 </html>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
+
+<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
 
 <script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
 
