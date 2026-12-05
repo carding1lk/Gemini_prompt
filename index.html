@@ -1,589 +1,1423 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI ALL PROMPT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DEBU EDITING - AI ALL PROMPT</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+:root {
+    --bg-dark: #06060e;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --neon-cyan: #00f5d4;
+    --neon-pink: #ff006e;
+    --neon-purple: #8338ec;
+    --neon-gold: #ffd166;
+    --text-main: #ffffff;
+    --text-muted: #9ca3af;
 }
 
-body{
-    background:linear-gradient(45deg,#0f0c29,#302b63,#24243e);
-    min-height:100vh;
-    color:white;
-    padding:20px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* TOP BUTTON */
-.name-button{
-    display:block;
-    width:280px;
-    margin:0 auto 30px auto;
-    padding:15px;
-    text-align:center;
-    font-weight:bold;
-    font-size:1.2rem;
-    color:white;
-    border:2px solid #00ffcc;
-    border-radius:50px;
-    background:transparent;
-    cursor:pointer;
-    animation:borderGlow 2s infinite alternate;
+body {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 90px;
+    overflow-x: hidden;
+    position: relative;
 }
 
-@keyframes borderGlow{
-    0%{
-        border-color:#00ffcc;
-        box-shadow:0 0 10px #00ffcc;
-        transform:scale(1);
-    }
-
-    100%{
-        border-color:#ff0055;
-        box-shadow:0 0 20px #ff0055;
-        transform:scale(1.05);
-    }
+/* AMBIENT GLASS ORBS */
+.bg-orb-1, .bg-orb-2 {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(95px);
+    z-index: -1;
+    opacity: 0.4;
+    animation: floatOrb 9s infinite alternate ease-in-out;
+}
+.bg-orb-1 {
+    width: 260px;
+    height: 260px;
+    background: var(--neon-purple);
+    top: -60px;
+    left: -60px;
+}
+.bg-orb-2 {
+    width: 280px;
+    height: 280px;
+    background: var(--neon-cyan);
+    bottom: 60px;
+    right: -70px;
+    animation-delay: -4s;
 }
 
-/* FEED */
-.feed-container{
-    width:90%;
-    max-width:400px;
-    margin:auto;
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(25px, 35px) scale(1.15); }
 }
 
-.post-card{
-    background:rgba(255,255,255,0.08);
-    backdrop-filter:blur(20px);
-    border:1px solid rgba(255,255,255,0.15);
-    border-radius:30px;
-    padding:20px;
-    margin-bottom:30px;
+/* HEADER */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6, 6, 14, 0.75);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 14px 16px;
 }
 
-.post-image{
-    width:100%;
-    height:250px;
-    border-radius:20px;
-    object-fit:cover;
-    margin-bottom:15px;
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
 }
 
-.ai-badge{
-    padding:8px 25px;
-    border-radius:50px;
-    font-size:0.85rem;
-    font-weight:bold;
-    display:inline-block;
-    margin-bottom:15px;
-    border:1px solid rgba(255,255,255,0.2);
-    animation:badgeColorCycle 2s infinite linear;
+.brand-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--neon-cyan), #ffffff, var(--neon-pink));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 3.5s linear infinite;
 }
 
-@keyframes badgeColorCycle{
-
-    0%{
-        background:#6366f1;
-        box-shadow:0 0 10px #6366f1;
-    }
-
-    33%{
-        background:#ff0055;
-        box-shadow:0 0 10px #ff0055;
-    }
-
-    66%{
-        background:#00ffcc;
-        box-shadow:0 0 10px #00ffcc;
-    }
-
-    100%{
-        background:#6366f1;
-        box-shadow:0 0 10px #6366f1;
-    }
-
+@keyframes shineText {
+    to { background-position: 200% center; }
 }
 
-/* BUTTONS */
-.gen-btn{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:15px;
-    cursor:pointer;
-    color:white;
-    font-weight:bold;
-    animation:colorCycle 3s infinite alternate;
+.insta-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, rgba(131,58,180,0.28), rgba(255,0,110,0.28));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
 }
 
-@keyframes colorCycle{
-
-    0%{
-        background:#6366f1;
-        box-shadow:0 0 10px #6366f1;
-    }
-
-    50%{
-        background:#ff0055;
-        box-shadow:0 0 10px #ff0055;
-    }
-
-    100%{
-        background:#00ffcc;
-        box-shadow:0 0 10px #00ffcc;
-    }
-
+.insta-pill img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
 }
 
-.view-wrapper{
-    display:flex;
-    justify-content:flex-end;
-    margin-top:10px;
+/* SEARCH BAR */
+.search-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 12px;
 }
 
-.view-btn{
-    padding:5px 15px;
-    border-radius:20px;
-    font-size:0.75rem;
-    font-weight:bold;
-    color:white;
-    border:none;
-    animation:viewColorCycle 3s infinite alternate;
+.search-box input {
+    width: 100%;
+    padding: 10px 16px 10px 38px;
+    border-radius: 14px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    font-size: 0.85rem;
+    outline: none;
+    transition: 0.3s;
 }
 
-@keyframes viewColorCycle{
-
-    0%{
-        background:#6366f1;
-    }
-
-    50%{
-        background:#ff0055;
-    }
-
-    100%{
-        background:#00ffcc;
-    }
-
+.search-box input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 12px rgba(0, 245, 212, 0.2);
 }
 
-/* PROMPT */
-.prompt-container{
-    display:none;
-    margin-top:15px;
-    width:100%;
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.85rem;
 }
 
-.prompt-box{
-    background:rgba(0,0,0,0.5);
-    padding:15px;
-    border-radius:15px;
-    font-size:0.95rem;
-    border:1px solid #fff;
-    min-height:80px;
-    white-space:pre-wrap;
-    word-wrap:break-word;
-    animation:textColorCycle 5s infinite;
+/* CATEGORY CHIPS */
+.category-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+}
+.category-scroll::-webkit-scrollbar { display: none; }
+
+.cat-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 50px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-@keyframes textColorCycle{
-
-    0%{color:#00ffcc;}
-    33%{color:#ff0055;}
-    66%{color:#6366f1;}
-    100%{color:#00ffcc;}
-
+.cat-chip.active {
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    color: #000;
+    border-color: transparent;
+    font-weight: 700;
+    box-shadow: 0 4px 16px rgba(0, 245, 212, 0.35);
 }
 
-.copy-btn{
-    margin-top:10px;
-    width:100%;
-    padding:10px;
-    background:#555;
-    border:none;
-    border-radius:10px;
-    cursor:not-allowed;
-    font-weight:bold;
-    color:white;
-    transition:0.3s;
+/* 2-COLUMN GLASS GRID */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    padding: 14px;
 }
 
-.copy-btn.active{
-    background:#00ffcc;
-    color:#000;
-    cursor:pointer;
+.glass-card {
+    background: linear-gradient(155deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease;
 }
 
-/* FLOATING INSTAGRAM */
-#floating-insta{
-    position:fixed;
-    bottom:30px;
-    right:30px;
-    width:55px;
-    height:55px;
-    z-index:9999;
-    cursor:pointer;
-    background:url('https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg') no-repeat center;
-    background-size:contain;
+.glass-card:active {
+    transform: scale(0.97);
 }
 
-/* DIALOG */
-#insta-dialog{
-    display:none;
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.85);
-    z-index:10000;
-    align-items:center;
-    justify-content:center;
+/* ROTATING LIGHT BORDER AROUND IMAGE + GLASS SHEEN */
+.light-ring-wrap {
+    position: relative;
+    width: 100%;
+    height: 178px;
+    border-radius: 16px;
+    padding: 2.5px;
+    overflow: hidden;
+    cursor: pointer;
+    background: rgba(255,255,255,0.08);
 }
 
-.dialog-box{
-    background:#1a1a1a;
-    padding:25px;
-    border-radius:25px;
-    text-align:center;
-    border:2px solid #00ffcc;
-    width:85%;
-    max-width:280px;
+.light-ring-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    background: conic-gradient(
+        transparent 0deg,
+        transparent 60deg,
+        var(--neon-cyan) 110deg,
+        var(--neon-pink) 180deg,
+        var(--neon-purple) 240deg,
+        transparent 300deg,
+        transparent 360deg
+    );
+    animation: spinLight 3.5s linear infinite;
+    z-index: 0;
 }
 
-.follow-btn{
-    display:block;
-    margin-top:15px;
-    padding:12px;
-    background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcaf45);
-    color:white;
-    text-decoration:none;
-    border-radius:10px;
-    font-weight:bold;
+@keyframes spinLight {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.card-img-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    z-index: 1;
+    background: #0d0d18;
+}
+
+/* GLASS OVERLAY SHEEN ON IMAGE */
+.card-img-inner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.22),
+        transparent
+    );
+    transform: skewX(-22deg);
+    animation: glassSheen 4.5s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes glassSheen {
+    0% { left: -120%; }
+    45%, 100% { left: 160%; }
+}
+
+.card-img-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-badge {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    z-index: 3;
+}
+
+.fav-mini-btn {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.fav-mini-btn.saved {
+    color: var(--neon-gold);
+    border-color: var(--neon-gold);
+}
+
+.card-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4px 7px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.stat-item.liked i {
+    color: var(--neon-pink);
+    animation: popHeart 0.3s ease;
+}
+
+@keyframes popHeart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+/* ANIMATED TAP TO GET PROMPT BUTTON */
+.tap-prompt-btn {
+    position: relative;
+    width: 100%;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #00f5d4, #8338ec, #ff006e, #00f5d4);
+    background-size: 300% 300%;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    overflow: hidden;
+    animation: btnGradientFlow 3.5s ease infinite, btnPulseGlow 2.2s ease-in-out infinite;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+}
+
+@keyframes btnGradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes btnPulseGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(0, 245, 212, 0.35); transform: scale(1); }
+    50% { box-shadow: 0 0 18px rgba(255, 0, 110, 0.55); transform: scale(1.02); }
+}
+
+.tap-prompt-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: skewX(-25deg);
+    animation: btnSweep 2.6s infinite;
+}
+
+@keyframes btnSweep {
+    0% { left: -100%; }
+    60%, 100% { left: 150%; }
+}
+
+/* FULL-SCREEN PROMPT GENERATOR PAGE */
+#prompt-page {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 6, 14, 0.95);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    z-index: 500;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 16px;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.back-btn {
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.detail-ring {
+    width: 100%;
+    max-height: 310px;
+    border-radius: 24px;
+    padding: 3px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.detail-ring::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    background: conic-gradient(
+        var(--neon-cyan),
+        var(--neon-pink),
+        var(--neon-purple),
+        var(--neon-cyan)
+    );
+    animation: spinLight 4s linear infinite;
+}
+
+.detail-img-box {
+    position: relative;
+    width: 100%;
+    max-height: 304px;
+    border-radius: 21px;
+    overflow: hidden;
+    z-index: 1;
+    background: #0b0b15;
+}
+
+.detail-img-box img {
+    width: 100%;
+    max-height: 304px;
+    object-fit: cover;
+    display: block;
+}
+
+.action-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.action-pill {
+    flex: 1;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.action-pill.active-love {
+    background: rgba(255, 0, 110, 0.2);
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+}
+
+.action-pill.active-fav {
+    background: rgba(255, 209, 102, 0.2);
+    border-color: var(--neon-gold);
+    color: var(--neon-gold);
+}
+
+.prompt-glass-panel {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 245, 212, 0.35);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    color: var(--neon-cyan);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.typing-area {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #f3f4f6;
+    min-height: 100px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.main-copy-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: not-allowed;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.main-copy-btn.ready {
+    background: linear-gradient(135deg, var(--neon-cyan), #00bbf9);
+    color: #000;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 245, 212, 0.4);
+}
+
+/* PROFILE VIEW */
+#profile-view {
+    display: none;
+    padding: 16px;
+}
+
+.profile-header-card {
+    background: linear-gradient(145deg, rgba(131, 56, 236, 0.22), rgba(0, 245, 212, 0.09));
+    backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    padding: 22px 16px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.avatar-ring {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+    box-shadow: 0 0 22px rgba(0, 245, 212, 0.35);
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #111;
+    display: block;
+}
+
+.name-edit-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.profile-name-display {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.edit-icon-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--neon-cyan);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.name-edit-box {
+    display: none;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+.name-edit-box input {
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--neon-cyan);
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    font-size: 0.85rem;
+    outline: none;
+    width: 65%;
+    max-width: 220px;
+}
+
+.save-name-btn {
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: none;
+    background: var(--neon-cyan);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.stat-box {
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 12px 6px;
+}
+
+.stat-num {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--neon-cyan);
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 14px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+}
+
+/* ADMIN AVATAR PICKER GRID */
+.avatar-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 18px;
+}
+
+.avatar-option {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    background: rgba(0,0,0,0.4);
+    transition: 0.2s;
+}
+
+.avatar-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-option.selected {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 14px rgba(0, 245, 212, 0.45);
+    transform: scale(1.04);
+}
+
+/* BOTTOM GLASS NAVBAR */
+.bottom-nav {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 420px;
+    background: rgba(12, 12, 24, 0.84);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    z-index: 200;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.nav-item i {
+    font-size: 1.15rem;
+}
+
+.nav-item.active {
+    color: var(--neon-cyan);
+}
+
+.empty-msg {
+    grid-column: span 2;
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+/* AD SLOTS */
+.ad-banner-slot {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 14px;
 }
 </style>
 </head>
-
 <body>
 
-<!-- INSTAGRAM POPUP -->
-<div id="insta-dialog">
+<div class="bg-orb-1"></div>
+<div class="bg-orb-2"></div>
 
-    <div class="dialog-box">
-
-        <h3 style="color:#00ffcc;margin-bottom:10px;">
-            Follow My Instagram
-        </h3>
-
-        <a href="https://www.instagram.com/debu_editzs/"
-           target="_blank"
-           class="follow-btn">
-
-            FOLLOW @DEBU_EDITZS
-
+<!-- HEADER -->
+<header id="main-header">
+    <div class="header-top">
+        <div class="brand-title">DEBU EDITING</div>
+        <a href="https://www.instagram.com/debu_editzs/" target="_blank" class="insta-pill">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="IG">
+            <span>@debu_editzs</span>
         </a>
-
     </div>
 
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search prompts (4K, Boy, Girl, Kids...)">
+    </div>
+
+    <div class="category-scroll" id="categoryBar">
+        <div class="cat-chip active" data-cat="all"><i class="fas fa-layer-group"></i> All</div>
+        <div class="cat-chip" data-cat="new"><i class="fas fa-bolt"></i> New</div>
+        <div class="cat-chip" data-cat="old"><i class="fas fa-clock-rotate-left"></i> Old</div>
+        <div class="cat-chip" data-cat="boys"><i class="fas fa-mars"></i> Boys</div>
+        <div class="cat-chip" data-cat="girls"><i class="fas fa-venus"></i> Girls</div>
+        <div class="cat-chip" data-cat="kids"><i class="fas fa-shapes"></i> Kids</div>
+        <div class="cat-chip" data-cat="4k"><i class="fas fa-gem"></i> 4K</div>
+    </div>
+</header>
+
+<!-- HOME 2-COLUMN FEED -->
+<main id="home-view">
+    <div class="grid-container" id="feed-grid">
+        <div class="empty-msg">Loading AI Prompts...</div>
+    </div>
+
+    <div class="ad-banner-slot">
+        <div id="container-b502a2cc74095ff4e42596f176bedafe"></div>
+    </div>
+
+    <div class="ad-banner-slot">
+        <script>
+          atOptions = {
+            'key' : '9e8eaa4ec8d6aac2f194577f5733225a',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/9e8eaa4ec8d6aac2f194577f5733225a"></script>
+    </div>
+</main>
+
+<!-- PROFILE & STATS VIEW -->
+<section id="profile-view">
+    <div class="profile-header-card">
+        <div class="avatar-ring">
+            <img id="profileAvatarImg" class="avatar-img" src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Avatar">
+        </div>
+
+        <div class="name-edit-row">
+            <span class="profile-name-display" id="profileNameText">Creator</span>
+            <button class="edit-icon-btn" id="openNameEditBtn" title="Change Name">
+                <i class="fas fa-pen"></i>
+            </button>
+        </div>
+
+        <div class="name-edit-box" id="nameEditBox">
+            <input type="text" id="nameInputField" maxlength="24" placeholder="Enter your name">
+            <button class="save-name-btn" id="saveNameBtn">Save</button>
+        </div>
+
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">DEBU EDITING Studio Member</p>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-num" id="stat-used">0</div>
+                <div class="stat-label">Prompts Used</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="stat-favs" style="color: var(--neon-gold);">0</div>
+                <div class="stat-label">Favorites</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num" id="stat-likes" style="color: var(--neon-pink);">0</div>
+                <div class="stat-label">Love Reacts</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <i class="fas fa-id-badge" style="color: var(--neon-cyan);"></i> Choose Profile Logo
+    </div>
+    <div class="avatar-picker-grid" id="avatarPickerGrid"></div>
+
+    <div class="section-title">
+        <i class="fas fa-star" style="color: var(--neon-gold);"></i> Favorite Prompts
+    </div>
+    <div class="grid-container" id="fav-grid" style="padding: 0;"></div>
+</section>
+
+<!-- DEDICATED PROMPT GENERATOR PAGE -->
+<div id="prompt-page">
+    <div class="page-nav">
+        <button class="back-btn" id="closePromptPage">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+        <span id="detail-badge" style="font-size: 0.75rem; font-weight: 700; color: var(--neon-cyan); background: rgba(0,245,212,0.12); padding: 5px 12px; border-radius: 50px; border: 1px solid rgba(0,245,212,0.3);">AI PROMPT</span>
+    </div>
+
+    <div class="detail-ring">
+        <div class="detail-img-box">
+            <img id="detail-img" src="" alt="Preview">
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <button class="action-pill" id="detail-love-btn">
+            <i class="fas fa-heart"></i> <span id="detail-love-count">0</span> Love
+        </button>
+        <button class="action-pill" id="detail-fav-btn">
+            <i class="fas fa-star"></i> <span id="detail-fav-text">Favorite</span>
+        </button>
+        <div class="action-pill" style="cursor: default;">
+            <i class="fas fa-eye" style="color: var(--neon-cyan);"></i> <span id="detail-view-count">0</span>
+        </div>
+    </div>
+
+    <div class="prompt-glass-panel">
+        <div class="panel-header">
+            <span><i class="fas fa-wand-magic-sparkles"></i> Generated Prompt</span>
+            <span id="gen-status">Writing...</span>
+        </div>
+        <div class="typing-area" id="detail-prompt-text"></div>
+    </div>
+
+    <button class="main-copy-btn" id="detail-copy-btn" disabled>
+        <i class="fas fa-spinner fa-spin"></i> WRITING PROMPT...
+    </button>
 </div>
 
-<!-- TOP BUTTON -->
-<button class="name-button">
-    𝐃𝐄𝐁𝐔 𝐄𝐃𝐈𝐓𝐈𝐍𝐆
-</button>
-
-<!-- FLOATING ICON -->
-<div id="floating-insta"></div>
-
-<!-- POSTS -->
-<div class="feed-container" id="feed"></div>
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+    <div class="nav-item active" data-tab="home">
+        <i class="fas fa-th-large"></i>
+        <span>Explore</span>
+    </div>
+    <div class="nav-item" data-tab="favorites">
+        <i class="fas fa-heart"></i>
+        <span>Favorites</span>
+    </div>
+    <div class="nav-item" data-tab="profile">
+        <i class="fas fa-user"></i>
+        <span>Profile</span>
+    </div>
+</nav>
 
 <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+import { getDatabase, ref, onValue, update, increment } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-
-import {
-    getDatabase,
-    ref,
-    onValue,
-    update,
-    increment
-}
-from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
-
-/* FIREBASE */
 const firebaseConfig = {
-
-    apiKey:"AIzaSyAE1twUxJfDrzw1pV0MXuR2HojtJU0CmrI",
-
-    databaseURL:
-    "https://gemini-7bb24-default-rtdb.firebaseio.com",
-
-    projectId:"gemini-7bb24"
-
+    apiKey: "AIzaSyAE1twUxJfDrzw1pV0MXuR2HojtJU0CmrI",
+    databaseURL: "https://gemini-7bb24-default-rtdb.firebaseio.com",
+    projectId: "gemini-7bb24"
 };
 
 const app = initializeApp(firebaseConfig);
-
 const db = getDatabase(app);
 
-/* INSTAGRAM */
-const logo =
-document.getElementById('floating-insta');
-
-const dialog =
-document.getElementById('insta-dialog');
-
-/* OPEN POPUP */
-logo.addEventListener("click", () => {
-
-    dialog.style.display = "flex";
-
-});
-
-/* CLOSE POPUP */
-dialog.addEventListener("click", () => {
-
-    dialog.style.display = "none";
-
-});
-
-/* POSTS */
-onValue(ref(db, 'posts/'), (snapshot) => {
-
-    const feed =
-    document.getElementById('feed');
-
-    feed.innerHTML = '';
-
-    const data = snapshot.val();
-
-    if(!data) return;
-
-    const keys =
-    Object.keys(data).reverse();
-
-    keys.forEach((key) => {
-
-        const p = data[key];
-
-        const card =
-        document.createElement('div');
-
-        card.className = 'post-card';
-
-        card.innerHTML = `
-
-            <div class="ai-badge">
-                ${p.aiName || "AI PROMPT"}
-            </div>
-
-            <img src="${p.img}"
-                 class="post-image">
-
-            <button class="gen-btn"
-                    id="btn-${key}">
-
-                ⚡ GENERATE PROMPT
-
-            </button>
-
-            <div class="view-wrapper">
-
-                <button class="view-btn">
-
-                    👁️ ${p.views || 0} VIEWS
-
-                </button>
-
-            </div>
-
-            <div class="prompt-container"
-                 id="pc-${key}">
-
-                <div class="prompt-box"
-                     id="pb-${key}">
-                </div>
-
-                <button class="copy-btn"
-                        id="copy-${key}"
-                        disabled>
-
-                    ⏳ PLEASE WAIT...
-
-                </button>
-
-            </div>
-
-        `;
-
-        feed.appendChild(card);
-
-        document
-        .getElementById(`btn-${key}`)
-        .addEventListener('click', () => {
-
-            update(
-                ref(db, 'posts/' + key),
-                {
-                    views: increment(1)
-                }
-            );
-
-            startGen(key, p.pro);
-
-        });
-
-    });
-
-});
-
-/* GENERATE PROMPT */
-window.startGen = (id, text) => {
-
-    const container =
-    document.getElementById('pc-' + id);
-
-    const btn =
-    document.getElementById('btn-' + id);
-
-    const box =
-    document.getElementById('pb-' + id);
-
-    const copyBtn =
-    document.getElementById('copy-' + id);
-
-    container.style.display = 'block';
-
-    btn.style.display = 'none';
-
-    box.innerText = '';
-
-    let i = 0;
-
-    function type(){
-
-        if(i < text.length){
-
-            box.innerText += text.charAt(i);
-
-            i++;
-
-            setTimeout(type, 10);
-
-        } else {
-
-            copyBtn.innerText =
-            "📋 COPY PROMPT";
-
-            copyBtn.classList.add('active');
-
-            copyBtn.disabled = false;
-
-            /* SAFE COPY */
-            copyBtn.onclick = async () => {
-
-                try {
-
-                    if (
-                        navigator.clipboard &&
-                        window.isSecureContext
-                    ) {
-
-                        await navigator
-                        .clipboard
-                        .writeText(text);
-
-                    } else {
-
-                        const textArea =
-                        document.createElement("textarea");
-
-                        textArea.value = text;
-
-                        textArea.style.position = "fixed";
-
-                        textArea.style.left = "-999999px";
-
-                        textArea.style.top = "-999999px";
-
-                        document.body.appendChild(textArea);
-
-                        textArea.focus();
-
-                        textArea.select();
-
-                        document.execCommand('copy');
-
-                        textArea.remove();
-
-                    }
-
-                    copyBtn.innerText =
-                    "✅ COPIED!";
-
-                } catch(err) {
-
-                    copyBtn.innerText =
-                    "❌ COPY FAILED";
-
-                }
-
-                setTimeout(() => {
-
-                    copyBtn.innerText =
-                    "📋 COPY PROMPT";
-
-                }, 2000);
-
-            };
-
-        }
-
-    }
-
-    type();
-
+// DEFAULT AVATAR LOGOS (Fallback if Firebase /avatars is empty)
+const defaultAvatars = [
+    "https://cdn-icons-png.flaticon.com/512/4140/4140048.png",
+    "https://cdn-icons-png.flaticon.com/512/4140/4140047.png",
+    "https://cdn-icons-png.flaticon.com/512/4140/4140037.png",
+    "https://cdn-icons-png.flaticon.com/512/4140/4140051.png"
+];
+
+let adminAvatars = [...defaultAvatars];
+
+// USER STATE IN LOCALSTORAGE
+let userState = JSON.parse(localStorage.getItem('debu_ai_user_v2')) || {
+    name: "Creator",
+    avatar: defaultAvatars[0],
+    usedIds: [],
+    likedIds: [],
+    favIds: []
 };
 
+function saveUserState() {
+    localStorage.setItem('debu_ai_user_v2', JSON.stringify(userState));
+    updateProfileUI();
+}
+
+let allPosts = {};
+let currentCategory = 'all';
+let searchQuery = '';
+let activePostKey = null;
+let typingTimer = null;
+
+// FETCH POSTS FROM FIREBASE
+onValue(ref(db, 'posts/'), (snapshot) => {
+    allPosts = snapshot.val() || {};
+    renderFeed();
+    renderFavoritesTab();
+    updateProfileUI();
+    if (activePostKey && allPosts[activePostKey]) {
+        document.getElementById('detail-love-count').innerText = allPosts[activePostKey].likes || 0;
+        document.getElementById('detail-view-count').innerText = allPosts[activePostKey].views || 0;
+    }
+});
+
+// FETCH ADMIN PROFILE LOGOS FROM FIREBASE (/avatars)
+onValue(ref(db, 'avatars/'), (snapshot) => {
+    const val = snapshot.val();
+    if (val) {
+        const list = Object.values(val)
+            .map(item => (typeof item === 'string' ? item : item.url))
+            .filter(Boolean);
+        if (list.length > 0) {
+            adminAvatars = list;
+            if (!adminAvatars.includes(userState.avatar)) {
+                userState.avatar = adminAvatars[0];
+                saveUserState();
+            }
+        }
+    }
+    renderAvatarPicker();
+});
+
+// CATEGORY MATCHER (SUPPORTS ADMIN category FIELD + KEYWORDS)
+function matchesCategory(p, index, cat) {
+    if (cat === 'all') return true;
+
+    const adminCat = (p.category || '').toLowerCase().trim();
+    if (adminCat) {
+        if (cat === 'boys') return /\b(boy|boys|man|men|male|guy|boys_cat)\b/.test(adminCat) || adminCat === 'boy';
+        if (cat === 'girls') return /\b(girl|girls|woman|women|female|lady|ladies)\b/.test(adminCat) || adminCat === 'girl';
+        if (cat === 'kids') return /\b(kid|kids|child|children|baby)\b/.test(adminCat);
+        if (cat === '4k') return adminCat.includes('4k') || adminCat.includes('ultra');
+        if (cat === 'new') return adminCat.includes('new') || index < 8;
+        if (cat === 'old') return adminCat.includes('old') || index >= 8;
+        return adminCat.includes(cat);
+    }
+
+    const text = `${p.aiName || ''} ${p.pro || ''}`.toLowerCase();
+    if (cat === 'new') return index < 8;
+    if (cat === 'old') return index >= 8;
+    if (cat === 'boys') return /\b(boy|boys|man|men|male|guy|he|his)\b/.test(text);
+    if (cat === 'girls') return /\b(girl|girls|woman|women|female|lady|ladies|she|her)\b/.test(text);
+    if (cat === 'kids') return /\b(kid|kids|child|children|baby|little)\b/.test(text);
+    if (cat === '4k') return /\b(4k|8k|ultra hd|hyperrealistic|photorealistic)\b/.test(text);
+    return true;
+}
+
+// RENDER 2-COLUMN CARDS
+function renderFeed() {
+    const grid = document.getElementById('feed-grid');
+    grid.innerHTML = '';
+
+    const keys = Object.keys(allPosts).reverse();
+    let count = 0;
+
+    keys.forEach((key, index) => {
+        const p = allPosts[key];
+        const searchBlob = `${p.aiName || ''} ${p.pro || ''} ${p.category || ''}`.toLowerCase();
+
+        if (matchesCategory(p, index, currentCategory) && searchBlob.includes(searchQuery.toLowerCase())) {
+            count++;
+            grid.appendChild(createCardElement(key, p));
+        }
+    });
+
+    if (count === 0) {
+        grid.innerHTML = `<div class="empty-msg">No prompts found in this section.</div>`;
+    }
+}
+
+function renderFavoritesTab() {
+    const favGrid = document.getElementById('fav-grid');
+    favGrid.innerHTML = '';
+
+    let count = 0;
+    userState.favIds.slice().reverse().forEach(key => {
+        if (allPosts[key]) {
+            count++;
+            favGrid.appendChild(createCardElement(key, allPosts[key]));
+        }
+    });
+
+    if (count === 0) {
+        favGrid.innerHTML = `<div class="empty-msg">No favorite prompts saved yet.</div>`;
+    }
+}
+
+function createCardElement(key, p) {
+    const isLiked = userState.likedIds.includes(key);
+    const isFav = userState.favIds.includes(key);
+
+    const card = document.createElement('div');
+    card.className = 'glass-card';
+
+    card.innerHTML = `
+        <div>
+            <div class="light-ring-wrap" data-open="${key}">
+                <div class="card-img-inner">
+                    <span class="card-badge">${p.aiName || 'AI PROMPT'}</span>
+                    <button class="fav-mini-btn ${isFav ? 'saved' : ''}" data-fav="${key}">
+                        <i class="fas fa-star"></i>
+                    </button>
+                    <img src="${p.img}" loading="lazy" alt="AI Preview">
+                </div>
+            </div>
+            <div class="card-stats">
+                <div class="stat-item ${isLiked ? 'liked' : ''}" data-like="${key}">
+                    <i class="fas fa-heart"></i> <span>${p.likes || 0}</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-eye"></i> <span>${p.views || 0}</span>
+                </div>
+            </div>
+        </div>
+        <button class="tap-prompt-btn" data-open="${key}">
+            <i class="fas fa-wand-magic-sparkles"></i> TAP TO GET PROMPT
+        </button>
+    `;
+
+    card.querySelectorAll('[data-open]').forEach(el => {
+        el.addEventListener('click', () => openPromptGenerator(key));
+    });
+
+    card.querySelector('[data-like]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleLike(key);
+    });
+
+    card.querySelector('[data-fav]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleFavorite(key);
+    });
+
+    return card;
+}
+
+function toggleLike(key) {
+    const idx = userState.likedIds.indexOf(key);
+    if (idx === -1) {
+        userState.likedIds.push(key);
+        update(ref(db, 'posts/' + key), { likes: increment(1) });
+    } else {
+        userState.likedIds.splice(idx, 1);
+        update(ref(db, 'posts/' + key), { likes: increment(-1) });
+    }
+    saveUserState();
+    renderFeed();
+    renderFavoritesTab();
+    updateDetailActionButtons();
+}
+
+function toggleFavorite(key) {
+    const idx = userState.favIds.indexOf(key);
+    if (idx === -1) {
+        userState.favIds.push(key);
+    } else {
+        userState.favIds.splice(idx, 1);
+    }
+    saveUserState();
+    renderFeed();
+    renderFavoritesTab();
+    updateDetailActionButtons();
+}
+
+// OPEN DEDICATED PROMPT PAGE & TYPEWRITER
+function openPromptGenerator(key) {
+    const p = allPosts[key];
+    if (!p) return;
+
+    activePostKey = key;
+    update(ref(db, 'posts/' + key), { views: increment(1) });
+
+    if (!userState.usedIds.includes(key)) {
+        userState.usedIds.push(key);
+        saveUserState();
+    }
+
+    document.getElementById('detail-badge').innerText = p.aiName || 'AI PROMPT';
+    document.getElementById('detail-img').src = p.img;
+    document.getElementById('detail-love-count').innerText = p.likes || 0;
+    document.getElementById('detail-view-count').innerText = (p.views || 0) + 1;
+
+    updateDetailActionButtons();
+
+    const page = document.getElementById('prompt-page');
+    page.style.display = 'flex';
+
+    clearTimeout(typingTimer);
+    const textContainer = document.getElementById('detail-prompt-text');
+    const copyBtn = document.getElementById('detail-copy-btn');
+    const statusLabel = document.getElementById('gen-status');
+
+    textContainer.innerText = '';
+    statusLabel.innerText = 'Writing...';
+    copyBtn.classList.remove('ready');
+    copyBtn.disabled = true;
+    copyBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> WRITING PROMPT...';
+
+    const fullText = p.pro || 'No prompt text available.';
+    let i = 0;
+
+    function typeWriter() {
+        if (i < fullText.length) {
+            textContainer.innerText = fullText.substring(0, i + 1);
+            i++;
+            typingTimer = setTimeout(typeWriter, 12);
+        } else {
+            statusLabel.innerText = 'Ready';
+            copyBtn.disabled = false;
+            copyBtn.classList.add('ready');
+            copyBtn.innerHTML = '<i class="fas fa-copy"></i> COPY PROMPT';
+            copyBtn.onclick = () => copyPromptText(fullText, copyBtn);
+        }
+    }
+
+    typeWriter();
+}
+
+function updateDetailActionButtons() {
+    if (!activePostKey) return;
+    const loveBtn = document.getElementById('detail-love-btn');
+    const favBtn = document.getElementById('detail-fav-btn');
+    const favText = document.getElementById('detail-fav-text');
+
+    loveBtn.classList.toggle('active-love', userState.likedIds.includes(activePostKey));
+    const isFav = userState.favIds.includes(activePostKey);
+    favBtn.classList.toggle('active-fav', isFav);
+    favText.innerText = isFav ? 'Saved' : 'Favorite';
+}
+
+document.getElementById('detail-love-btn').addEventListener('click', () => {
+    if (activePostKey) toggleLike(activePostKey);
+});
+
+document.getElementById('detail-fav-btn').addEventListener('click', () => {
+    if (activePostKey) toggleFavorite(activePostKey);
+});
+
+document.getElementById('closePromptPage').addEventListener('click', () => {
+    clearTimeout(typingTimer);
+    document.getElementById('prompt-page').style.display = 'none';
+    activePostKey = null;
+});
+
+async function copyPromptText(text, btn) {
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+        }
+        btn.innerHTML = '<i class="fas fa-check"></i> COPIED';
+    } catch (e) {
+        btn.innerHTML = '<i class="fas fa-times"></i> FAILED';
+    }
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-copy"></i> COPY PROMPT';
+    }, 2000);
+}
+
+// CATEGORY & SEARCH
+document.querySelectorAll('.cat-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentCategory = chip.dataset.cat;
+        renderFeed();
+    });
+});
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderFeed();
+});
+
+// PROFILE NAME EDIT
+document.getElementById('openNameEditBtn').addEventListener('click', () => {
+    const box = document.getElementById('nameEditBox');
+    const input = document.getElementById('nameInputField');
+    input.value = userState.name;
+    box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+    input.focus();
+});
+
+document.getElementById('saveNameBtn').addEventListener('click', () => {
+    const val = document.getElementById('nameInputField').value.trim();
+    if (val) {
+        userState.name = val;
+        saveUserState();
+    }
+    document.getElementById('nameEditBox').style.display = 'none';
+});
+
+// RENDER ADMIN AVATAR LOGOS PICKER
+function renderAvatarPicker() {
+    const picker = document.getElementById('avatarPickerGrid');
+    picker.innerHTML = '';
+
+    adminAvatars.forEach((url) => {
+        const opt = document.createElement('div');
+        opt.className = `avatar-option ${userState.avatar === url ? 'selected' : ''}`;
+        opt.innerHTML = `<img src="${url}" alt="Logo Option">`;
+        opt.addEventListener('click', () => {
+            userState.avatar = url;
+            saveUserState();
+            renderAvatarPicker();
+        });
+        picker.appendChild(opt);
+    });
+}
+
+function updateProfileUI() {
+    document.getElementById('profileNameText').innerText = userState.name || 'Creator';
+    document.getElementById('profileAvatarImg').src = userState.avatar || defaultAvatars[0];
+    document.getElementById('stat-used').innerText = userState.usedIds.length;
+    document.getElementById('stat-favs').innerText = userState.favIds.length;
+    document.getElementById('stat-likes').innerText = userState.likedIds.length;
+}
+
+// BOTTOM NAVIGATION
+document.querySelectorAll('.nav-item').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        const target = tab.dataset.tab;
+        const homeView = document.getElementById('home-view');
+        const profileView = document.getElementById('profile-view');
+        const header = document.getElementById('main-header');
+
+        if (target === 'home') {
+            homeView.style.display = 'block';
+            header.style.display = 'block';
+            profileView.style.display = 'none';
+            renderFeed();
+        } else if (target === 'favorites') {
+            homeView.style.display = 'none';
+            header.style.display = 'none';
+            profileView.style.display = 'block';
+            renderFavoritesTab();
+            updateProfileUI();
+        } else {
+            homeView.style.display = 'none';
+            header.style.display = 'none';
+            profileView.style.display = 'block';
+            renderAvatarPicker();
+            renderFavoritesTab();
+            updateProfileUI();
+        }
+    });
+});
+
+renderAvatarPicker();
+updateProfileUI();
 </script>
 
+<!-- DIRECT LINK AD ONCE PER DISTINCT PHOTO TAP -->
+<script>
+(function () {
+    const DIRECT_AD_URL = "https://asiafilm.org/4/9827e664d8dd8f12655ce724f4041e03";
+    const shownPhotoKeys = new Set();
+
+    function getPhotoKeyFromElement(el) {
+        const cardWrap = el.closest ? el.closest(".light-ring-wrap[data-open]") : null;
+        if (cardWrap) {
+            return "post_" + cardWrap.getAttribute("data-open");
+        }
+        const img = el.tagName === "IMG" ? el : (el.querySelector ? el.querySelector("img") : null);
+        if (img && img.src) {
+            return "img_" + img.src;
+        }
+        return null;
+    }
+
+    function openAdForPhoto(photoKey) {
+        if (!photoKey || shownPhotoKeys.has(photoKey)) return;
+        shownPhotoKeys.add(photoKey);
+
+        setTimeout(function () {
+            try {
+                window.open(DIRECT_AD_URL, "_blank", "noopener,noreferrer");
+            } catch (err) {}
+        }, 120);
+    }
+
+    document.addEventListener("click", function (e) {
+        if (!e.target || !e.target.closest) return;
+        if (e.target.closest(".fav-mini-btn")) return;
+
+        const photoTarget = e.target.closest(".light-ring-wrap, .card-img-inner, .detail-ring, .detail-img-box, img");
+        if (!photoTarget) return;
+
+        const photoKey = getPhotoKeyFromElement(photoTarget);
+        openAdForPhoto(photoKey);
+    }, false);
+})();
+</script>
+
+<!-- SCRIPT & NATIVE BANNER ADS -->
+<script data-cfasync="false" src="https://bicea.org/14/13e7b7059c367453bf87a2eb3e643330"></script>
+<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/b502a2cc74095ff4e42596f176bedafe"></script>
+<script data-cfasync="false" src="https://afders.org/1/5cd5e0ff5996e05b38e25e37b67a831c"></script>
 </body>
 </html>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
-
-<script src="https://pl29535997.effectivecpmnetwork.com/a0/8b/8c/a08b8c20e357795750d81707b43b91bf.js"></script>
